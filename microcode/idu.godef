@@ -1,0 +1,74 @@
+package microcode
+
+// BC ← BC + 1
+func _BCsetBCplus1() {
+	Inc16(&cpu.B, &cpu.C)
+}
+
+// DE ← DE + 1
+func _DEsetDEplus1() {
+	Inc16(&cpu.D, &cpu.E)
+}
+
+// SP ← SP + 1
+func _SPsetSPplus1() {
+	cpu.SP++
+}
+
+// PC ← PC + 1
+func _PCsetPCplus1() {
+	cpu.PC++
+}
+
+// PC ← HL + 1
+func _PCsetHLplus1() {
+	cpu.PC = Mk16(cpu.H, cpu.L) + 1
+}
+
+// PC ← WZ + 1
+func _PCsetWZplus1() {
+	cpu.PC = Mk16(cpu.W, cpu.Z) + 1
+}
+
+// WZ ← WZ + 1
+func _WZsetWZplus1() {
+	Inc16(&cpu.W, &cpu.Z)
+}
+
+// HL ← HL + 1
+func _HLsetHLplus1() {
+	Inc16(&cpu.H, &cpu.L)
+}
+
+// BC ← BC - 1
+func _BCsetBCminus1() {
+	Dec16(&cpu.B, &cpu.C)
+}
+
+// DE ← DE - 1
+func _DEsetDEminus1() {
+	Dec16(&cpu.D, &cpu.E)
+}
+
+// HL ← HL - 1
+func _HLsetHLminus1() {
+	Dec16(&cpu.H, &cpu.L)
+}
+
+// SP ← SP - 1
+func _SPsetSP_minus_1() {
+	cpu.SP--
+}
+
+// SP ← SP
+func _SPsetSP() {}
+
+// SP ← HL
+func _SPsetHL() {
+	cpu.SP = Mk16(cpu.H, cpu.L)
+}
+
+// W ← adj PCH
+func _WsetadjPCH() {
+	cpu.W = Hi(cpu.PC) + cpu.Adj
+}

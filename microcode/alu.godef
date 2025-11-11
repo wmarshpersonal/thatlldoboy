@@ -1,0 +1,1921 @@
+package microcode
+
+// B ← B
+func _bsetb() {}
+
+// B ← C
+func _bsetc() {
+	cpu.B = cpu.C
+}
+
+// B ← D
+func _bsetd() {
+	cpu.B = cpu.D
+}
+
+// B ← E
+func _bsete() {
+	cpu.B = cpu.E
+}
+
+// B ← H
+func _bseth() {
+	cpu.B = cpu.H
+}
+
+// B ← L
+func _bsetl() {
+	cpu.B = cpu.L
+}
+
+// B ← A
+func _bseta() {
+	cpu.B = cpu.A
+}
+
+// B ← Z
+func _bsetz() {
+	cpu.B = cpu.Z
+}
+
+// C ← B
+func _csetb() {
+	cpu.C = cpu.B
+}
+
+// C ← C
+func _csetc() {}
+
+// C ← D
+func _csetd() {
+	cpu.C = cpu.D
+}
+
+// C ← E
+func _csete() {
+	cpu.C = cpu.E
+}
+
+// C ← H
+func _cseth() {
+	cpu.C = cpu.H
+}
+
+// C ← L
+func _csetl() {
+	cpu.C = cpu.L
+}
+
+// C ← A
+func _cseta() {
+	cpu.C = cpu.A
+}
+
+// C ← Z
+func _csetz() {
+	cpu.C = cpu.Z
+}
+
+// D ← B
+func _dsetb() {
+	cpu.D = cpu.B
+}
+
+// D ← C
+func _dsetc() {
+	cpu.D = cpu.C
+}
+
+// D ← D
+func _dsetd() {}
+
+// D ← E
+func _dsete() {
+	cpu.D = cpu.E
+}
+
+// D ← H
+func _dseth() {
+	cpu.D = cpu.H
+}
+
+// D ← L
+func _dsetl() {
+	cpu.D = cpu.L
+}
+
+// D ← A
+func _dseta() {
+	cpu.D = cpu.A
+}
+
+// D ← Z
+func _dsetz() {
+	cpu.D = cpu.Z
+}
+
+// E ← B
+func _esetb() {
+	cpu.E = cpu.B
+}
+
+// E ← C
+func _esetc() {
+	cpu.E = cpu.C
+}
+
+// E ← D
+func _esetd() {
+	cpu.E = cpu.D
+}
+
+// E ← E
+func _esete() {}
+
+// E ← H
+func _eseth() {
+	cpu.E = cpu.H
+}
+
+// E ← L
+func _esetl() {
+	cpu.E = cpu.L
+}
+
+// E ← A
+func _eseta() {
+	cpu.E = cpu.A
+}
+
+// E ← Z
+func _esetz() {
+	cpu.E = cpu.Z
+}
+
+// H ← B
+func _hsetb() {
+	cpu.H = cpu.B
+}
+
+// H ← C
+func _hsetc() {
+	cpu.H = cpu.C
+}
+
+// H ← D
+func _hsetd() {
+	cpu.H = cpu.D
+}
+
+// H ← E
+func _hsete() {
+	cpu.H = cpu.E
+}
+
+// H ← H
+func _hseth() {}
+
+// H ← L
+func _hsetl() {
+	cpu.H = cpu.L
+}
+
+// H ← A
+func _hseta() {
+	cpu.H = cpu.A
+}
+
+// H ← Z
+func _hsetz() {
+	cpu.H = cpu.Z
+}
+
+// L ← B
+func _lsetb() {
+	cpu.L = cpu.B
+}
+
+// L ← C
+func _lsetc() {
+	cpu.L = cpu.C
+}
+
+// L ← D
+func _lsetd() {
+	cpu.L = cpu.D
+}
+
+// L ← E
+func _lsete() {
+	cpu.L = cpu.E
+}
+
+// L ← H
+func _lseth() {
+	cpu.L = cpu.H
+}
+
+// L ← L
+func _lsetl() {}
+
+// L ← A
+func _lseta() {
+	cpu.L = cpu.A
+}
+
+// L ← Z
+func _lsetz() {
+	cpu.L = cpu.Z
+}
+
+// A ← B
+func _asetb() {
+	cpu.A = cpu.B
+}
+
+// A ← C
+func _asetc() {
+	cpu.A = cpu.C
+}
+
+// A ← D
+func _asetd() {
+	cpu.A = cpu.D
+}
+
+// A ← E
+func _asete() {
+	cpu.A = cpu.E
+}
+
+// A ← H
+func _aseth() {
+	cpu.A = cpu.H
+}
+
+// A ← L
+func _asetl() {
+	cpu.A = cpu.L
+}
+
+// A ← A
+func _aseta() {}
+
+// A ← Z
+func _asetz() {
+	cpu.A = cpu.Z
+}
+
+// Z ← B
+func _zsetb() {
+	cpu.Z = cpu.B
+}
+
+// Z ← C
+func _zsetc() {
+	cpu.Z = cpu.C
+}
+
+// Z ← D
+func _zsetd() {
+	cpu.Z = cpu.D
+}
+
+// Z ← E
+func _zsete() {
+	cpu.Z = cpu.E
+}
+
+// Z ← H
+func _zseth() {
+	cpu.Z = cpu.H
+}
+
+// Z ← L
+func _zsetl() {
+	cpu.Z = cpu.L
+}
+
+// Z ← A
+func _zseta() {
+	cpu.Z = cpu.A
+}
+
+// Z ← Z
+func _zsetz() {}
+
+// B ← B + 1
+func _bsetbplus1() {
+	cpu.B, cpu.F = aluInc(cpu.B, cpu.F)
+}
+
+// C ← C + 1
+func _csetcplus1() {
+	cpu.C, cpu.F = aluInc(cpu.C, cpu.F)
+}
+
+// D ← D + 1
+func _dsetdplus1() {
+	cpu.D, cpu.F = aluInc(cpu.D, cpu.F)
+}
+
+// E ← E + 1
+func _eseteplus1() {
+	cpu.E, cpu.F = aluInc(cpu.E, cpu.F)
+}
+
+// H ← H + 1
+func _hsethplus1() {
+	cpu.H, cpu.F = aluInc(cpu.H, cpu.F)
+}
+
+// L ← L + 1
+func _lsetlplus1() {
+	cpu.L, cpu.F = aluInc(cpu.L, cpu.F)
+}
+
+// A ← A + 1
+func _asetaplus1() {
+	cpu.A, cpu.F = aluInc(cpu.A, cpu.F)
+}
+
+// Z ← Z + 1
+func _zsetzplus1() {
+	cpu.Z, cpu.F = aluInc(cpu.Z, cpu.F)
+}
+
+// B ← B - 1
+func _bsetbminus1() {
+	cpu.B, cpu.F = aluDec(cpu.B, cpu.F)
+}
+
+// C ← C - 1
+func _csetcminus1() {
+	cpu.C, cpu.F = aluDec(cpu.C, cpu.F)
+}
+
+// D ← D - 1
+func _dsetdminus1() {
+	cpu.D, cpu.F = aluDec(cpu.D, cpu.F)
+}
+
+// E ← E - 1
+func _eseteminus1() {
+	cpu.E, cpu.F = aluDec(cpu.E, cpu.F)
+}
+
+// H ← H - 1
+func _hsethminus1() {
+	cpu.H, cpu.F = aluDec(cpu.H, cpu.F)
+}
+
+// L ← L - 1
+func _lsetlminus1() {
+	cpu.L, cpu.F = aluDec(cpu.L, cpu.F)
+}
+
+// A ← A - 1
+func _asetaminus1() {
+	cpu.A, cpu.F = aluDec(cpu.A, cpu.F)
+}
+
+// Z ← Z - 1
+func _zsetzminus1() {
+	cpu.Z, cpu.F = aluDec(cpu.Z, cpu.F)
+}
+
+// A ← A + B
+func _asetaplusb() {
+	cpu.A, cpu.F = aluAdd(cpu.A, cpu.B)
+}
+
+// A ← A + C
+func _asetaplusc() {
+	cpu.A, cpu.F = aluAdd(cpu.A, cpu.C)
+}
+
+// A ← A + D
+func _asetaplusd() {
+	cpu.A, cpu.F = aluAdd(cpu.A, cpu.D)
+}
+
+// A ← A + E
+func _asetapluse() {
+	cpu.A, cpu.F = aluAdd(cpu.A, cpu.E)
+}
+
+// A ← A + H
+func _asetaplush() {
+	cpu.A, cpu.F = aluAdd(cpu.A, cpu.H)
+}
+
+// A ← A + L
+func _asetaplusl() {
+	cpu.A, cpu.F = aluAdd(cpu.A, cpu.L)
+}
+
+// A ← A + A
+func _asetaplusa() {
+	cpu.A, cpu.F = aluAdd(cpu.A, cpu.A)
+}
+
+// A ← A + Z
+func _asetaplusz() {
+	cpu.A, cpu.F = aluAdd(cpu.A, cpu.Z)
+}
+
+// A ← A +c B
+func _asetapluscplusb() {
+	cpu.A, cpu.F = aluAdc(cpu.A, cpu.B, cpu.F)
+}
+
+// A ← A +c C
+func _asetapluscplusc() {
+	cpu.A, cpu.F = aluAdc(cpu.A, cpu.C, cpu.F)
+}
+
+// A ← A +c D
+func _asetapluscplusd() {
+	cpu.A, cpu.F = aluAdc(cpu.A, cpu.D, cpu.F)
+}
+
+// A ← A +c E
+func _asetapluscpluse() {
+	cpu.A, cpu.F = aluAdc(cpu.A, cpu.E, cpu.F)
+}
+
+// A ← A +c H
+func _asetapluscplush() {
+	cpu.A, cpu.F = aluAdc(cpu.A, cpu.H, cpu.F)
+}
+
+// A ← A +c L
+func _asetapluscplusl() {
+	cpu.A, cpu.F = aluAdc(cpu.A, cpu.L, cpu.F)
+}
+
+// A ← A +c A
+func _asetapluscplusa() {
+	cpu.A, cpu.F = aluAdc(cpu.A, cpu.A, cpu.F)
+}
+
+// A ← A +c Z
+func _asetapluscplusz() {
+	cpu.A, cpu.F = aluAdc(cpu.A, cpu.Z, cpu.F)
+}
+
+// A ← A - B
+func _asetaminusb() {
+	cpu.A, cpu.F = aluSub(cpu.A, cpu.B)
+}
+
+// A ← A - C
+func _asetaminusc() {
+	cpu.A, cpu.F = aluSub(cpu.A, cpu.C)
+}
+
+// A ← A - D
+func _asetaminusd() {
+	cpu.A, cpu.F = aluSub(cpu.A, cpu.D)
+}
+
+// A ← A - E
+func _asetaminuse() {
+	cpu.A, cpu.F = aluSub(cpu.A, cpu.E)
+}
+
+// A ← A - H
+func _asetaminush() {
+	cpu.A, cpu.F = aluSub(cpu.A, cpu.H)
+}
+
+// A ← A - L
+func _asetaminusl() {
+	cpu.A, cpu.F = aluSub(cpu.A, cpu.L)
+}
+
+// A ← A - A
+func _asetaminusa() {
+	cpu.A, cpu.F = aluSub(cpu.A, cpu.A)
+}
+
+// A ← A - Z
+func _asetaminusz() {
+	cpu.A, cpu.F = aluSub(cpu.A, cpu.Z)
+}
+
+// A - B
+func _aminusb() {
+	_, cpu.F = aluSub(cpu.A, cpu.B)
+}
+
+// A - C
+func _aminusc() {
+	_, cpu.F = aluSub(cpu.A, cpu.C)
+}
+
+// A - D
+func _aminusd() {
+	_, cpu.F = aluSub(cpu.A, cpu.D)
+}
+
+// A - E
+func _aminuse() {
+	_, cpu.F = aluSub(cpu.A, cpu.E)
+}
+
+// A - H
+func _aminush() {
+	_, cpu.F = aluSub(cpu.A, cpu.H)
+}
+
+// A - L
+func _aminusl() {
+	_, cpu.F = aluSub(cpu.A, cpu.L)
+}
+
+// A - A
+func _aminusa() {
+	_, cpu.F = aluSub(cpu.A, cpu.A)
+}
+
+// A - Z
+func _aminusz() {
+	_, cpu.F = aluSub(cpu.A, cpu.Z)
+}
+
+// A ← A -c B
+func _asetaminuscminusb() {
+	cpu.A, cpu.F = aluSbc(cpu.A, cpu.B, cpu.F)
+}
+
+// A ← A -c C
+func _asetaminuscminusc() {
+	cpu.A, cpu.F = aluSbc(cpu.A, cpu.C, cpu.F)
+}
+
+// A ← A -c D
+func _asetaminuscminusd() {
+	cpu.A, cpu.F = aluSbc(cpu.A, cpu.D, cpu.F)
+}
+
+// A ← A -c E
+func _asetaminuscminuse() {
+	cpu.A, cpu.F = aluSbc(cpu.A, cpu.E, cpu.F)
+}
+
+// A ← A -c H
+func _asetaminuscminush() {
+	cpu.A, cpu.F = aluSbc(cpu.A, cpu.H, cpu.F)
+}
+
+// A ← A -c L
+func _asetaminuscminusl() {
+	cpu.A, cpu.F = aluSbc(cpu.A, cpu.L, cpu.F)
+}
+
+// A ← A -c A
+func _asetaminuscminusa() {
+	cpu.A, cpu.F = aluSbc(cpu.A, cpu.A, cpu.F)
+}
+
+// A ← A -c Z
+func _asetaminuscminusz() {
+	cpu.A, cpu.F = aluSbc(cpu.A, cpu.Z, cpu.F)
+}
+
+// A ← A and B
+func _asetaandb() {
+	cpu.A, cpu.F = aluAND(cpu.A, cpu.B)
+}
+
+// A ← A and C
+func _asetaandc() {
+	cpu.A, cpu.F = aluAND(cpu.A, cpu.C)
+}
+
+// A ← A and D
+func _asetaandd() {
+	cpu.A, cpu.F = aluAND(cpu.A, cpu.D)
+}
+
+// A ← A and E
+func _asetaande() {
+	cpu.A, cpu.F = aluAND(cpu.A, cpu.E)
+}
+
+// A ← A and H
+func _asetaandh() {
+	cpu.A, cpu.F = aluAND(cpu.A, cpu.H)
+}
+
+// A ← A and L
+func _asetaandl() {
+	cpu.A, cpu.F = aluAND(cpu.A, cpu.L)
+}
+
+// A ← A and A
+func _asetaanda() {
+	cpu.A, cpu.F = aluAND(cpu.A, cpu.A)
+}
+
+// A ← A and Z
+func _asetaandz() {
+	cpu.A, cpu.F = aluAND(cpu.A, cpu.Z)
+}
+
+// A ← A xor B
+func _asetaxorb() {
+	cpu.A, cpu.F = aluXOR(cpu.A, cpu.B)
+}
+
+// A ← A xor C
+func _asetaxorc() {
+	cpu.A, cpu.F = aluXOR(cpu.A, cpu.C)
+}
+
+// A ← A xor D
+func _asetaxord() {
+	cpu.A, cpu.F = aluXOR(cpu.A, cpu.D)
+}
+
+// A ← A xor E
+func _asetaxore() {
+	cpu.A, cpu.F = aluXOR(cpu.A, cpu.E)
+}
+
+// A ← A xor H
+func _asetaxorh() {
+	cpu.A, cpu.F = aluXOR(cpu.A, cpu.H)
+}
+
+// A ← A xor L
+func _asetaxorl() {
+	cpu.A, cpu.F = aluXOR(cpu.A, cpu.L)
+}
+
+// A ← A xor A
+func _asetaxora() {
+	cpu.A, cpu.F = aluXOR(cpu.A, cpu.A)
+}
+
+// A ← A xor Z
+func _asetaxorz() {
+	cpu.A, cpu.F = aluXOR(cpu.A, cpu.Z)
+}
+
+// A ← A or B
+func _asetaorb() {
+	cpu.A, cpu.F = aluOR(cpu.A, cpu.B)
+}
+
+// A ← A or C
+func _asetaorc() {
+	cpu.A, cpu.F = aluOR(cpu.A, cpu.C)
+}
+
+// A ← A or D
+func _asetaord() {
+	cpu.A, cpu.F = aluOR(cpu.A, cpu.D)
+}
+
+// A ← A or E
+func _asetaore() {
+	cpu.A, cpu.F = aluOR(cpu.A, cpu.E)
+}
+
+// A ← A or H
+func _asetaorh() {
+	cpu.A, cpu.F = aluOR(cpu.A, cpu.H)
+}
+
+// A ← A or L
+func _asetaorl() {
+	cpu.A, cpu.F = aluOR(cpu.A, cpu.L)
+}
+
+// A ← A or A
+func _asetaora() {
+	cpu.A, cpu.F = aluOR(cpu.A, cpu.A)
+}
+
+// A ← A or Z
+func _asetaorz() {
+	cpu.A, cpu.F = aluOR(cpu.A, cpu.Z)
+}
+
+// A ← rla
+func _Asetrla() {
+	cpu.A, cpu.F = aluRL(cpu.A, cpu.F)
+	cpu.F &= ^uint8(FZ)
+}
+
+// B ← rl B
+func _BsetrlB() {
+	cpu.B, cpu.F = aluRL(cpu.B, cpu.F)
+}
+
+// C ← rl C
+func _CsetrlC() {
+	cpu.C, cpu.F = aluRL(cpu.C, cpu.F)
+}
+
+// D ← rl D
+func _DsetrlD() {
+	cpu.D, cpu.F = aluRL(cpu.D, cpu.F)
+}
+
+// E ← rl E
+func _EsetrlE() {
+	cpu.E, cpu.F = aluRL(cpu.E, cpu.F)
+}
+
+// H ← rl H
+func _HsetrlH() {
+	cpu.H, cpu.F = aluRL(cpu.H, cpu.F)
+}
+
+// L ← rl L
+func _LsetrlL() {
+	cpu.L, cpu.F = aluRL(cpu.L, cpu.F)
+}
+
+// A ← rl A
+func _AsetrlA() {
+	cpu.A, cpu.F = aluRL(cpu.A, cpu.F)
+}
+
+// mem ← rl Z
+func _memsetrlZ() {
+  *alu, cpu.F = aluRL(cpu.Z, cpu.F)
+}
+
+// A ← rra
+func _Asetrraa() {
+	cpu.A, cpu.F = aluRR(cpu.A, cpu.F)
+	cpu.F &= ^uint8(FZ)
+}
+
+// B ← rr B
+func _BsetrrB() {
+	cpu.B, cpu.F = aluRR(cpu.B, cpu.F)
+}
+
+// C ← rr C
+func _CsetrrC() {
+	cpu.C, cpu.F = aluRR(cpu.C, cpu.F)
+}
+
+// D ← rr D
+func _DsetrrD() {
+	cpu.D, cpu.F = aluRR(cpu.D, cpu.F)
+}
+
+// E ← rr E
+func _EsetrrE() {
+	cpu.E, cpu.F = aluRR(cpu.E, cpu.F)
+}
+
+// H ← rr H
+func _HsetrrH() {
+	cpu.H, cpu.F = aluRR(cpu.H, cpu.F)
+}
+
+// L ← rr L
+func _LsetrrL() {
+	cpu.L, cpu.F = aluRR(cpu.L, cpu.F)
+}
+
+// A ← rr A
+func _AsetrraA() {
+	cpu.A, cpu.F = aluRR(cpu.A, cpu.F)
+}
+
+// mem ← rr Z
+func _memsetrrZ() {
+	*alu, cpu.F = aluRR(cpu.Z, cpu.F)
+}
+
+// cf ← 1
+func _cfset1() {
+	cpu.F &= uint8(FZ)
+	cpu.F |= uint8(FC)
+}
+
+// cf ← not cf
+func _cfsetnot() {
+	cf := cpu.F & uint8(FC)
+	cpu.F &= uint8(FZ)
+	if cf == 0 {
+		cpu.F |= uint8(FC)
+	}
+}
+
+// A ← rlca
+func _Asetrlca() {
+	cpu.A = (cpu.A >> 7) | (cpu.A << 1)
+	cpu.F = 0
+	if cpu.A&1 == 1 {
+		cpu.F = uint8(FC)
+	}
+}
+
+// B ← rlc B
+func _BsetrlcB() {
+	cpu.B = (cpu.B >> 7) | (cpu.B << 1)
+	cpu.F = 0
+	if cpu.B == 0 {
+		cpu.F = uint8(FZ)
+	}
+	if cpu.B&1 == 1 {
+		cpu.F = uint8(FC)
+	}
+}
+
+// C ← rlc C
+func _CsetrlcC() {
+	cpu.C = (cpu.C >> 7) | (cpu.C << 1)
+	cpu.F = 0
+	if cpu.C == 0 {
+		cpu.F = uint8(FZ)
+	}
+	if cpu.C&1 == 1 {
+		cpu.F = uint8(FC)
+	}
+}
+
+// D ← rlc D
+func _DsetrlcD() {
+	cpu.D = (cpu.D >> 7) | (cpu.D << 1)
+	cpu.F = 0
+	if cpu.D == 0 {
+		cpu.F = uint8(FZ)
+	}
+	if cpu.D&1 == 1 {
+		cpu.F = uint8(FC)
+	}
+}
+
+// E ← rlc E
+func _EsetrlcE() {
+	cpu.E = (cpu.E >> 7) | (cpu.E << 1)
+	cpu.F = 0
+	if cpu.E == 0 {
+		cpu.F = uint8(FZ)
+	}
+	if cpu.E&1 == 1 {
+		cpu.F = uint8(FC)
+	}
+}
+
+// H ← rlc H
+func _HsetrlcH() {
+	cpu.H = (cpu.H >> 7) | (cpu.H << 1)
+	cpu.F = 0
+	if cpu.H == 0 {
+		cpu.F = uint8(FZ)
+	}
+	if cpu.H&1 == 1 {
+		cpu.F = uint8(FC)
+	}
+}
+
+// L ← rlc L
+func _LsetrlcL() {
+	cpu.L = (cpu.L >> 7) | (cpu.L << 1)
+	cpu.F = 0
+	if cpu.L == 0 {
+		cpu.F = uint8(FZ)
+	}
+	if cpu.L&1 == 1 {
+		cpu.F = uint8(FC)
+	}
+}
+
+// A ← rlc A
+func _AsetrlcA() {
+	cpu.A = (cpu.A >> 7) | (cpu.A << 1)
+	cpu.F = 0
+	if cpu.A == 0 {
+		cpu.F = uint8(FZ)
+	}
+	if cpu.A&1 == 1 {
+		cpu.F = uint8(FC)
+	}
+}
+
+// mem ← rlc Z
+func _memsetrlcZ() {
+  *alu = (cpu.Z >> 7) | (cpu.Z << 1)
+	cpu.F = 0
+	if *alu == 0 {
+		cpu.F = uint8(FZ)
+	}
+	if *alu&1 == 1 {
+		cpu.F = uint8(FC)
+	}
+}
+
+// A ← rrca
+func _Asetrrca() {
+	cpu.A = (cpu.A >> 1) | (cpu.A << 7)
+	cpu.F = 0
+	if cpu.A&0x80 == 0x80 {
+		cpu.F = uint8(FC)
+	}
+}
+
+// B ← rrc B
+func _BsetrrcB() {
+	cpu.B = (cpu.B >> 1) | (cpu.B << 7)
+	cpu.F = 0
+	if cpu.B == 0 {
+		cpu.F = uint8(FZ)
+	}
+	if cpu.B&0x80 == 0x80 {
+		cpu.F = uint8(FC)
+	}
+}
+
+// C ← rrc C
+func _CsetrrcC() {
+	cpu.C = (cpu.C >> 1) | (cpu.C << 7)
+	cpu.F = 0
+	if cpu.C == 0 {
+		cpu.F = uint8(FZ)
+	}
+	if cpu.C&0x80 == 0x80 {
+		cpu.F = uint8(FC)
+	}
+}
+
+// D ← rrc D
+func _DsetrrcD() {
+	cpu.D = (cpu.D >> 1) | (cpu.D << 7)
+	cpu.F = 0
+	if cpu.D == 0 {
+		cpu.F = uint8(FZ)
+	}
+	if cpu.D&0x80 == 0x80 {
+		cpu.F = uint8(FC)
+	}
+}
+
+// E ← rrc E
+func _EsetrrcE() {
+	cpu.E = (cpu.E >> 1) | (cpu.E << 7)
+	cpu.F = 0
+	if cpu.E == 0 {
+		cpu.F = uint8(FZ)
+	}
+	if cpu.E&0x80 == 0x80 {
+		cpu.F = uint8(FC)
+	}
+}
+
+// H ← rrc H
+func _HsetrrcH() {
+	cpu.H = (cpu.H >> 1) | (cpu.H << 7)
+	cpu.F = 0
+	if cpu.H == 0 {
+		cpu.F = uint8(FZ)
+	}
+	if cpu.H&0x80 == 0x80 {
+		cpu.F = uint8(FC)
+	}
+}
+
+// L ← rrc L
+func _LsetrrcL() {
+	cpu.L = (cpu.L >> 1) | (cpu.L << 7)
+	cpu.F = 0
+	if cpu.L == 0 {
+		cpu.F = uint8(FZ)
+	}
+	if cpu.L&0x80 == 0x80 {
+		cpu.F = uint8(FC)
+	}
+}
+
+// A ← rrc A
+func _AsetrrcA() {
+	cpu.A = (cpu.A >> 1) | (cpu.A << 7)
+	cpu.F = 0
+	if cpu.A == 0 {
+		cpu.F = uint8(FZ)
+	}
+	if cpu.A&0x80 == 0x80 {
+		cpu.F = uint8(FC)
+	}
+}
+
+// mem ← rrc Z
+func _memsetrrcZ() {
+  *alu = (cpu.Z >> 1) | (cpu.Z << 7)
+	cpu.F = 0
+	if *alu == 0 {
+		cpu.F = uint8(FZ)
+	}
+	if *alu&0x80 == 0x80 {
+		cpu.F = uint8(FC)
+	}
+}
+
+// B ← sla B
+func _BsetslaB() {
+	cpu.B, cpu.F = aluSLA(cpu.B)
+}
+
+// C ← sla C
+func _CsetslaC() {
+	cpu.C, cpu.F = aluSLA(cpu.C)
+}
+
+// D ← sla D
+func _DsetslaD() {
+	cpu.D, cpu.F = aluSLA(cpu.D)
+}
+
+// E ← sla E
+func _EsetslaE() {
+	cpu.E, cpu.F = aluSLA(cpu.E)
+}
+
+// H ← sla H
+func _HsetslaH() {
+	cpu.H, cpu.F = aluSLA(cpu.H)
+}
+
+// L ← sla L
+func _LsetslaL() {
+	cpu.L, cpu.F = aluSLA(cpu.L)
+}
+
+// A ← sla A
+func _AsetslaA() {
+	cpu.A, cpu.F = aluSLA(cpu.A)
+}
+
+// mem ← sla Z
+func _memsetslaZ() {
+  *alu, cpu.F = aluSLA(cpu.Z)
+}
+
+// B ← sra B
+func _BsetsraB() {
+	cpu.B, cpu.F = aluSRA(cpu.B)
+}
+
+// C ← sra C
+func _CsetsraC() {
+	cpu.C, cpu.F = aluSRA(cpu.C)
+}
+
+// D ← sra D
+func _DsetsraD() {
+	cpu.D, cpu.F = aluSRA(cpu.D)
+}
+
+// E ← sra E
+func _EsetsraE() {
+	cpu.E, cpu.F = aluSRA(cpu.E)
+}
+
+// H ← sra H
+func _HsetsraH() {
+	cpu.H, cpu.F = aluSRA(cpu.H)
+}
+
+// L ← sra L
+func _LsetsraL() {
+	cpu.L, cpu.F = aluSRA(cpu.L)
+}
+
+// A ← sra A
+func _AsetsraA() {
+	cpu.A, cpu.F = aluSRA(cpu.A)
+}
+
+// mem ← sra Z
+func _memsetsraZ() {
+  *alu, cpu.F = aluSRA(cpu.Z)
+}
+
+// B ← swap B
+func _BsetswapB() {
+	cpu.B, cpu.F = aluSwap(cpu.B)
+}
+
+// C ← swap C
+func _CsetswapC() {
+	cpu.C, cpu.F = aluSwap(cpu.C)
+}
+
+// D ← swap D
+func _DsetswapD() {
+	cpu.D, cpu.F = aluSwap(cpu.D)
+}
+
+// E ← swap E
+func _EsetswapE() {
+	cpu.E, cpu.F = aluSwap(cpu.E)
+}
+
+// H ← swap H
+func _HsetswapH() {
+	cpu.H, cpu.F = aluSwap(cpu.H)
+}
+
+// L ← swap L
+func _LsetswapL() {
+	cpu.L, cpu.F = aluSwap(cpu.L)
+}
+
+// A ← swap A
+func _AsetswapA() {
+	cpu.A, cpu.F = aluSwap(cpu.A)
+}
+
+// mem ← swap Z
+func _memsetswapZ() {
+  *alu, cpu.F = aluSwap(cpu.Z)
+}
+
+// B ← srl B
+func _BsetsrlB() {
+	cpu.B, cpu.F = aluSRL(cpu.B)
+}
+
+// C ← srl C
+func _CsetsrlC() {
+	cpu.C, cpu.F = aluSRL(cpu.C)
+}
+
+// D ← srl D
+func _DsetsrlD() {
+	cpu.D, cpu.F = aluSRL(cpu.D)
+}
+
+// E ← srl E
+func _EsetsrlE() {
+	cpu.E, cpu.F = aluSRL(cpu.E)
+}
+
+// H ← srl H
+func _HsetsrlH() {
+	cpu.H, cpu.F = aluSRL(cpu.H)
+}
+
+// L ← srl L
+func _LsetsrlL() {
+	cpu.L, cpu.F = aluSRL(cpu.L)
+}
+
+// A ← srl A
+func _AsetsrlA() {
+	cpu.A, cpu.F = aluSRL(cpu.A)
+}
+
+// mem ← srl Z
+func _memsetsrlA() {
+	*alu, cpu.F = aluSRL(cpu.Z)
+}
+
+// A ← not A
+func _AsetnotA() {
+	cpu.A = ^cpu.A
+	cpu.F |= uint8(FN) | uint8(FH)
+}
+
+// Z ← PCL + Z
+func _zsetPCLplusz() {
+	cpu.Z, cpu.Adj = aluAddSigned(uint8(cpu.PC&0xFF), cpu.Z)
+	*alu = cpu.Z
+}
+
+// L ← L + lsb BC
+func _LsetLpluslsbBC() {
+	cpu.F &= uint8(FZ)
+	if ((cpu.L&0xF)+(cpu.C&0xF))&0x10 == 0x10 {
+		cpu.F |= uint8(FH)
+	}
+	if (uint16(cpu.L)+uint16(cpu.C))&0x100 == 0x100 {
+		cpu.F |= uint8(FC)
+	}
+	cpu.L += cpu.C
+}
+
+// L ← L + lsb DE
+func _LsetLpluslsbDE() {
+	cpu.F &= uint8(FZ)
+	if ((cpu.L&0xF)+(cpu.E&0xF))&0x10 == 0x10 {
+		cpu.F |= uint8(FH)
+	}
+	if (uint16(cpu.L)+uint16(cpu.E))&0x100 == 0x100 {
+		cpu.F |= uint8(FC)
+	}
+	cpu.L += cpu.E
+}
+
+// L ← L + lsb HL
+func _LsetLpluslsbHL() {
+	cpu.F &= uint8(FZ)
+	if ((cpu.L&0xF)+(cpu.L&0xF))&0x10 == 0x10 {
+		cpu.F |= uint8(FH)
+	}
+	if (uint16(cpu.L)+uint16(cpu.L))&0x100 == 0x100 {
+		cpu.F |= uint8(FC)
+	}
+	cpu.L += cpu.L
+}
+
+// L ← L + lsb SP
+func _LsetLpluslsbSP() {
+	cpu.F &= uint8(FZ)
+	if ((cpu.L&0xF)+(Lo(cpu.SP)&0xF))&0x10 == 0x10 {
+		cpu.F |= uint8(FH)
+	}
+	if (uint16(cpu.L)+uint16(Lo(cpu.SP)))&0x100 == 0x100 {
+		cpu.F |= uint8(FC)
+	}
+	cpu.L += Lo(cpu.SP)
+}
+
+// H ← H +c msb BC
+func _HsetHpluscmsbBC() {
+	var c uint8
+	if cpu.F&uint8(FC) != 0 {
+		c = 1
+	}
+	cpu.F &= uint8(FZ)
+	if ((cpu.H&0xF)+(cpu.B&0xF)+(c&0xF))&0x10 == 0x10 {
+		cpu.F |= uint8(FH)
+	}
+	if (uint16(cpu.H)+uint16(cpu.B)+uint16(c))&0x100 == 0x100 {
+		cpu.F |= uint8(FC)
+	}
+	cpu.H += cpu.B + c
+}
+
+// H ← H +c msb DE
+func _HsetHpluscmsbDE() {
+	var c uint8
+	if cpu.F&uint8(FC) != 0 {
+		c = 1
+	}
+	cpu.F &= uint8(FZ)
+	if ((cpu.H&0xF)+(cpu.D&0xF)+(c&0xF))&0x10 == 0x10 {
+		cpu.F |= uint8(FH)
+	}
+	if (uint16(cpu.H)+uint16(cpu.D)+uint16(c))&0x100 == 0x100 {
+		cpu.F |= uint8(FC)
+	}
+	cpu.H += cpu.D + c
+}
+
+// H ← H +c msb HL
+func _HsetHpluscmsbHL() {
+	var c uint8
+	if cpu.F&uint8(FC) != 0 {
+		c = 1
+	}
+	cpu.F &= uint8(FZ)
+	if ((cpu.H&0xF)+(cpu.H&0xF)+(c&0xF))&0x10 == 0x10 {
+		cpu.F |= uint8(FH)
+	}
+	if (uint16(cpu.H)+uint16(cpu.H)+uint16(c))&0x100 == 0x100 {
+		cpu.F |= uint8(FC)
+	}
+	cpu.H += cpu.H + c
+}
+
+// H ← H +c msb SP
+func _HsetHpluscmsbSP() {
+	var c uint8
+	if cpu.F&uint8(FC) != 0 {
+		c = 1
+	}
+	cpu.F &= uint8(FZ)
+	if ((cpu.H&0xF)+(Hi(cpu.SP)&0xF)+(c&0xF))&0x10 == 0x10 {
+		cpu.F |= uint8(FH)
+	}
+	if (uint16(cpu.H)+uint16(Hi(cpu.SP))+uint16(c))&0x100 == 0x100 {
+		cpu.F |= uint8(FC)
+	}
+	cpu.H += Hi(cpu.SP) + c
+}
+
+// L ← SPL + Z
+func _LsetSPLplusZ() {
+	cpu.F = 0
+	if ((Lo(cpu.SP)&0xF)+(cpu.Z&0xF))&0x10 == 0x10 {
+		cpu.F |= uint8(FH)
+	}
+	if (uint16(Lo(cpu.SP))+uint16(cpu.Z))&0x100 == 0x100 {
+		cpu.F |= uint8(FC)
+	}
+	cpu.L, cpu.Adj = aluAddSigned(uint8(cpu.SP&0xFF), cpu.Z)
+}
+
+// Z ← SPL + Z
+func _ZsetSPLplusZ() {
+	cpu.F = 0
+	if ((Lo(cpu.SP)&0xF)+(cpu.Z&0xF))&0x10 == 0x10 {
+		cpu.F |= uint8(FH)
+	}
+	if (uint16(Lo(cpu.SP))+uint16(cpu.Z))&0x100 == 0x100 {
+		cpu.F |= uint8(FC)
+	}
+	cpu.Z, cpu.Adj = aluAddSigned(uint8(cpu.SP&0xFF), cpu.Z)
+}
+
+// H ← SPH +c adj
+func _HsetSPUplusCadj() {
+	cpu.H = Hi(cpu.SP) + cpu.Adj
+}
+
+// W ← SPH +c adj
+func _WsetSPUplusCadj() {
+	cpu.W = Hi(cpu.SP) + cpu.Adj
+}
+
+// bit 0, B
+func _bit0B() { cpu.F = aluBit(0, cpu.B, cpu.F) }
+
+// bit 0, C
+func _bit0C() { cpu.F = aluBit(0, cpu.C, cpu.F) }
+
+// bit 0, D
+func _bit0D() { cpu.F = aluBit(0, cpu.D, cpu.F) }
+
+// bit 0, E
+func _bit0E() { cpu.F = aluBit(0, cpu.E, cpu.F) }
+
+// bit 0, H
+func _bit0H() { cpu.F = aluBit(0, cpu.H, cpu.F) }
+
+// bit 0, L
+func _bit0L() { cpu.F = aluBit(0, cpu.L, cpu.F) }
+
+// bit 0, A
+func _bit0A() { cpu.F = aluBit(0, cpu.A, cpu.F) }
+
+// bit 0, Z
+func _bit0Z() { cpu.F = aluBit(0, cpu.Z, cpu.F) }
+
+// bit 1, B
+func _bit1B() { cpu.F = aluBit(1, cpu.B, cpu.F) }
+
+// bit 1, C
+func _bit1C() { cpu.F = aluBit(1, cpu.C, cpu.F) }
+
+// bit 1, D
+func _bit1D() { cpu.F = aluBit(1, cpu.D, cpu.F) }
+
+// bit 1, E
+func _bit1E() { cpu.F = aluBit(1, cpu.E, cpu.F) }
+
+// bit 1, H
+func _bit1H() { cpu.F = aluBit(1, cpu.H, cpu.F) }
+
+// bit 1, L
+func _bit1L() { cpu.F = aluBit(1, cpu.L, cpu.F) }
+
+// bit 1, A
+func _bit1A() { cpu.F = aluBit(1, cpu.A, cpu.F) }
+
+// bit 1, Z
+func _bit1Z() { cpu.F = aluBit(1, cpu.Z, cpu.F) }
+
+// bit 2, B
+func _bit2B() { cpu.F = aluBit(2, cpu.B, cpu.F) }
+
+// bit 2, C
+func _bit2C() { cpu.F = aluBit(2, cpu.C, cpu.F) }
+
+// bit 2, D
+func _bit2D() { cpu.F = aluBit(2, cpu.D, cpu.F) }
+
+// bit 2, E
+func _bit2E() { cpu.F = aluBit(2, cpu.E, cpu.F) }
+
+// bit 2, H
+func _bit2H() { cpu.F = aluBit(2, cpu.H, cpu.F) }
+
+// bit 2, L
+func _bit2L() { cpu.F = aluBit(2, cpu.L, cpu.F) }
+
+// bit 2, A
+func _bit2A() { cpu.F = aluBit(2, cpu.A, cpu.F) }
+
+// bit 2, Z
+func _bit2Z() { cpu.F = aluBit(2, cpu.Z, cpu.F) }
+
+// bit 3, B
+func _bit3B() { cpu.F = aluBit(3, cpu.B, cpu.F) }
+
+// bit 3, C
+func _bit3C() { cpu.F = aluBit(3, cpu.C, cpu.F) }
+
+// bit 3, D
+func _bit3D() { cpu.F = aluBit(3, cpu.D, cpu.F) }
+
+// bit 3, E
+func _bit3E() { cpu.F = aluBit(3, cpu.E, cpu.F) }
+
+// bit 3, H
+func _bit3H() { cpu.F = aluBit(3, cpu.H, cpu.F) }
+
+// bit 3, L
+func _bit3L() { cpu.F = aluBit(3, cpu.L, cpu.F) }
+
+// bit 3, A
+func _bit3A() { cpu.F = aluBit(3, cpu.A, cpu.F) }
+
+// bit 3, Z
+func _bit3Z() { cpu.F = aluBit(3, cpu.Z, cpu.F) }
+
+// bit 4, B
+func _bit4B() { cpu.F = aluBit(4, cpu.B, cpu.F) }
+
+// bit 4, C
+func _bit4C() { cpu.F = aluBit(4, cpu.C, cpu.F) }
+
+// bit 4, D
+func _bit4D() { cpu.F = aluBit(4, cpu.D, cpu.F) }
+
+// bit 4, E
+func _bit4E() { cpu.F = aluBit(4, cpu.E, cpu.F) }
+
+// bit 4, H
+func _bit4H() { cpu.F = aluBit(4, cpu.H, cpu.F) }
+
+// bit 4, L
+func _bit4L() { cpu.F = aluBit(4, cpu.L, cpu.F) }
+
+// bit 4, A
+func _bit4A() { cpu.F = aluBit(4, cpu.A, cpu.F) }
+
+// bit 4, Z
+func _bit4Z() { cpu.F = aluBit(4, cpu.Z, cpu.F) }
+
+// bit 5, B
+func _bit5B() { cpu.F = aluBit(5, cpu.B, cpu.F) }
+
+// bit 5, C
+func _bit5C() { cpu.F = aluBit(5, cpu.C, cpu.F) }
+
+// bit 5, D
+func _bit5D() { cpu.F = aluBit(5, cpu.D, cpu.F) }
+
+// bit 5, E
+func _bit5E() { cpu.F = aluBit(5, cpu.E, cpu.F) }
+
+// bit 5, H
+func _bit5H() { cpu.F = aluBit(5, cpu.H, cpu.F) }
+
+// bit 5, L
+func _bit5L() { cpu.F = aluBit(5, cpu.L, cpu.F) }
+
+// bit 5, A
+func _bit5A() { cpu.F = aluBit(5, cpu.A, cpu.F) }
+
+// bit 5, Z
+func _bit5Z() { cpu.F = aluBit(5, cpu.Z, cpu.F) }
+
+// bit 6, B
+func _bit6B() { cpu.F = aluBit(6, cpu.B, cpu.F) }
+
+// bit 6, C
+func _bit6C() { cpu.F = aluBit(6, cpu.C, cpu.F) }
+
+// bit 6, D
+func _bit6D() { cpu.F = aluBit(6, cpu.D, cpu.F) }
+
+// bit 6, E
+func _bit6E() { cpu.F = aluBit(6, cpu.E, cpu.F) }
+
+// bit 6, H
+func _bit6H() { cpu.F = aluBit(6, cpu.H, cpu.F) }
+
+// bit 6, L
+func _bit6L() { cpu.F = aluBit(6, cpu.L, cpu.F) }
+
+// bit 6, A
+func _bit6A() { cpu.F = aluBit(6, cpu.A, cpu.F) }
+
+// bit 6, Z
+func _bit6Z() { cpu.F = aluBit(6, cpu.Z, cpu.F) }
+
+// bit 7, B
+func _bit7B() { cpu.F = aluBit(7, cpu.B, cpu.F) }
+
+// bit 7, C
+func _bit7C() { cpu.F = aluBit(7, cpu.C, cpu.F) }
+
+// bit 7, D
+func _bit7D() { cpu.F = aluBit(7, cpu.D, cpu.F) }
+
+// bit 7, E
+func _bit7E() { cpu.F = aluBit(7, cpu.E, cpu.F) }
+
+// bit 7, H
+func _bit7H() { cpu.F = aluBit(7, cpu.H, cpu.F) }
+
+// bit 7, L
+func _bit7L() { cpu.F = aluBit(7, cpu.L, cpu.F) }
+
+// bit 7, A
+func _bit7A() { cpu.F = aluBit(7, cpu.A, cpu.F) }
+
+// bit 7, Z
+func _bit7Z() { cpu.F = aluBit(7, cpu.Z, cpu.F) }
+
+// B ← res 0, B
+func _res0B() { cpu.B = aluRes(0, cpu.B) }
+
+// C ← res 0, C
+func _res0C() { cpu.C = aluRes(0, cpu.C) }
+
+// D ← res 0, D
+func _res0D() { cpu.D = aluRes(0, cpu.D) }
+
+// E ← res 0, E
+func _res0E() { cpu.E = aluRes(0, cpu.E) }
+
+// H ← res 0, H
+func _res0H() { cpu.H = aluRes(0, cpu.H) }
+
+// L ← res 0, L
+func _res0L() { cpu.L = aluRes(0, cpu.L) }
+
+// A ← res 0, A
+func _res0A() { cpu.A = aluRes(0, cpu.A) }
+
+// mem ← res 0, Z
+func _res0Z() { *alu = aluRes(0, cpu.Z) }
+
+// B ← res 1, B
+func _res1B() { cpu.B = aluRes(1, cpu.B) }
+
+// C ← res 1, C
+func _res1C() { cpu.C = aluRes(1, cpu.C) }
+
+// D ← res 1, D
+func _res1D() { cpu.D = aluRes(1, cpu.D) }
+
+// E ← res 1, E
+func _res1E() { cpu.E = aluRes(1, cpu.E) }
+
+// H ← res 1, H
+func _res1H() { cpu.H = aluRes(1, cpu.H) }
+
+// L ← res 1, L
+func _res1L() { cpu.L = aluRes(1, cpu.L) }
+
+// A ← res 1, A
+func _res1A() { cpu.A = aluRes(1, cpu.A) }
+
+// mem ← res 1, Z
+func _res1Z() { *alu = aluRes(1, cpu.Z) }
+
+// B ← res 2, B
+func _res2B() { cpu.B = aluRes(2, cpu.B) }
+
+// C ← res 2, C
+func _res2C() { cpu.C = aluRes(2, cpu.C) }
+
+// D ← res 2, D
+func _res2D() { cpu.D = aluRes(2, cpu.D) }
+
+// E ← res 2, E
+func _res2E() { cpu.E = aluRes(2, cpu.E) }
+
+// H ← res 2, H
+func _res2H() { cpu.H = aluRes(2, cpu.H) }
+
+// L ← res 2, L
+func _res2L() { cpu.L = aluRes(2, cpu.L) }
+
+// A ← res 2, A
+func _res2A() { cpu.A = aluRes(2, cpu.A) }
+
+// mem ← res 2, Z
+func _res2Z() { *alu = aluRes(2, cpu.Z) }
+
+// B ← res 3, B
+func _res3B() { cpu.B = aluRes(3, cpu.B) }
+
+// C ← res 3, C
+func _res3C() { cpu.C = aluRes(3, cpu.C) }
+
+// D ← res 3, D
+func _res3D() { cpu.D = aluRes(3, cpu.D) }
+
+// E ← res 3, E
+func _res3E() { cpu.E = aluRes(3, cpu.E) }
+
+// H ← res 3, H
+func _res3H() { cpu.H = aluRes(3, cpu.H) }
+
+// L ← res 3, L
+func _res3L() { cpu.L = aluRes(3, cpu.L) }
+
+// A ← res 3, A
+func _res3A() { cpu.A = aluRes(3, cpu.A) }
+
+// mem ← res 3, Z
+func _res3Z() { *alu = aluRes(3, cpu.Z) }
+
+// B ← res 4, B
+func _res4B() { cpu.B = aluRes(4, cpu.B) }
+
+// C ← res 4, C
+func _res4C() { cpu.C = aluRes(4, cpu.C) }
+
+// D ← res 4, D
+func _res4D() { cpu.D = aluRes(4, cpu.D) }
+
+// E ← res 4, E
+func _res4E() { cpu.E = aluRes(4, cpu.E) }
+
+// H ← res 4, H
+func _res4H() { cpu.H = aluRes(4, cpu.H) }
+
+// L ← res 4, L
+func _res4L() { cpu.L = aluRes(4, cpu.L) }
+
+// A ← res 4, A
+func _res4A() { cpu.A = aluRes(4, cpu.A) }
+
+// mem ← res 4, Z
+func _res4Z() { *alu = aluRes(4, cpu.Z) }
+
+// B ← res 5, B
+func _res5B() { cpu.B = aluRes(5, cpu.B) }
+
+// C ← res 5, C
+func _res5C() { cpu.C = aluRes(5, cpu.C) }
+
+// D ← res 5, D
+func _res5D() { cpu.D = aluRes(5, cpu.D) }
+
+// E ← res 5, E
+func _res5E() { cpu.E = aluRes(5, cpu.E) }
+
+// H ← res 5, H
+func _res5H() { cpu.H = aluRes(5, cpu.H) }
+
+// L ← res 5, L
+func _res5L() { cpu.L = aluRes(5, cpu.L) }
+
+// A ← res 5, A
+func _res5A() { cpu.A = aluRes(5, cpu.A) }
+
+// mem ← res 5, Z
+func _res5Z() { *alu = aluRes(5, cpu.Z) }
+
+// B ← res 6, B
+func _res6B() { cpu.B = aluRes(6, cpu.B) }
+
+// C ← res 6, C
+func _res6C() { cpu.C = aluRes(6, cpu.C) }
+
+// D ← res 6, D
+func _res6D() { cpu.D = aluRes(6, cpu.D) }
+
+// E ← res 6, E
+func _res6E() { cpu.E = aluRes(6, cpu.E) }
+
+// H ← res 6, H
+func _res6H() { cpu.H = aluRes(6, cpu.H) }
+
+// L ← res 6, L
+func _res6L() { cpu.L = aluRes(6, cpu.L) }
+
+// A ← res 6, A
+func _res6A() { cpu.A = aluRes(6, cpu.A) }
+
+// mem ← res 6, Z
+func _res6Z() { *alu = aluRes(6, cpu.Z) }
+
+// B ← res 7, B
+func _res7B() { cpu.B = aluRes(7, cpu.B) }
+
+// C ← res 7, C
+func _res7C() { cpu.C = aluRes(7, cpu.C) }
+
+// D ← res 7, D
+func _res7D() { cpu.D = aluRes(7, cpu.D) }
+
+// E ← res 7, E
+func _res7E() { cpu.E = aluRes(7, cpu.E) }
+
+// H ← res 7, H
+func _res7H() { cpu.H = aluRes(7, cpu.H) }
+
+// L ← res 7, L
+func _res7L() { cpu.L = aluRes(7, cpu.L) }
+
+// A ← res 7, A
+func _res7A() { cpu.A = aluRes(7, cpu.A) }
+
+// mem ← res 7, Z
+func _res7Z() { *alu = aluRes(7, cpu.Z) }
+
+// B ← set 0, B
+func _set0B() { cpu.B = aluSet(0, cpu.B) }
+
+// C ← set 0, C
+func _set0C() { cpu.C = aluSet(0, cpu.C) }
+
+// D ← set 0, D
+func _set0D() { cpu.D = aluSet(0, cpu.D) }
+
+// E ← set 0, E
+func _set0E() { cpu.E = aluSet(0, cpu.E) }
+
+// H ← set 0, H
+func _set0H() { cpu.H = aluSet(0, cpu.H) }
+
+// L ← set 0, L
+func _set0L() { cpu.L = aluSet(0, cpu.L) }
+
+// A ← set 0, A
+func _set0A() { cpu.A = aluSet(0, cpu.A) }
+
+// mem ← set 0, Z
+func _set0Z() { *alu = aluSet(0, cpu.Z) }
+
+// B ← set 1, B
+func _set1B() { cpu.B = aluSet(1, cpu.B) }
+
+// C ← set 1, C
+func _set1C() { cpu.C = aluSet(1, cpu.C) }
+
+// D ← set 1, D
+func _set1D() { cpu.D = aluSet(1, cpu.D) }
+
+// E ← set 1, E
+func _set1E() { cpu.E = aluSet(1, cpu.E) }
+
+// H ← set 1, H
+func _set1H() { cpu.H = aluSet(1, cpu.H) }
+
+// L ← set 1, L
+func _set1L() { cpu.L = aluSet(1, cpu.L) }
+
+// A ← set 1, A
+func _set1A() { cpu.A = aluSet(1, cpu.A) }
+
+// mem ← set 1, Z
+func _set1Z() { *alu = aluSet(1, cpu.Z) }
+
+// B ← set 2, B
+func _set2B() { cpu.B = aluSet(2, cpu.B) }
+
+// C ← set 2, C
+func _set2C() { cpu.C = aluSet(2, cpu.C) }
+
+// D ← set 2, D
+func _set2D() { cpu.D = aluSet(2, cpu.D) }
+
+// E ← set 2, E
+func _set2E() { cpu.E = aluSet(2, cpu.E) }
+
+// H ← set 2, H
+func _set2H() { cpu.H = aluSet(2, cpu.H) }
+
+// L ← set 2, L
+func _set2L() { cpu.L = aluSet(2, cpu.L) }
+
+// A ← set 2, A
+func _set2A() { cpu.A = aluSet(2, cpu.A) }
+
+// mem ← set 2, Z
+func _set2Z() { *alu = aluSet(2, cpu.Z) }
+
+// B ← set 3, B
+func _set3B() { cpu.B = aluSet(3, cpu.B) }
+
+// C ← set 3, C
+func _set3C() { cpu.C = aluSet(3, cpu.C) }
+
+// D ← set 3, D
+func _set3D() { cpu.D = aluSet(3, cpu.D) }
+
+// E ← set 3, E
+func _set3E() { cpu.E = aluSet(3, cpu.E) }
+
+// H ← set 3, H
+func _set3H() { cpu.H = aluSet(3, cpu.H) }
+
+// L ← set 3, L
+func _set3L() { cpu.L = aluSet(3, cpu.L) }
+
+// A ← set 3, A
+func _set3A() { cpu.A = aluSet(3, cpu.A) }
+
+// mem ← set 3, Z
+func _set3Z() { *alu = aluSet(3, cpu.Z) }
+
+// B ← set 4, B
+func _set4B() { cpu.B = aluSet(4, cpu.B) }
+
+// C ← set 4, C
+func _set4C() { cpu.C = aluSet(4, cpu.C) }
+
+// D ← set 4, D
+func _set4D() { cpu.D = aluSet(4, cpu.D) }
+
+// E ← set 4, E
+func _set4E() { cpu.E = aluSet(4, cpu.E) }
+
+// H ← set 4, H
+func _set4H() { cpu.H = aluSet(4, cpu.H) }
+
+// L ← set 4, L
+func _set4L() { cpu.L = aluSet(4, cpu.L) }
+
+// A ← set 4, A
+func _set4A() { cpu.A = aluSet(4, cpu.A) }
+
+// mem ← set 4, Z
+func _set4Z() { *alu = aluSet(4, cpu.Z) }
+
+// B ← set 5, B
+func _set5B() { cpu.B = aluSet(5, cpu.B) }
+
+// C ← set 5, C
+func _set5C() { cpu.C = aluSet(5, cpu.C) }
+
+// D ← set 5, D
+func _set5D() { cpu.D = aluSet(5, cpu.D) }
+
+// E ← set 5, E
+func _set5E() { cpu.E = aluSet(5, cpu.E) }
+
+// H ← set 5, H
+func _set5H() { cpu.H = aluSet(5, cpu.H) }
+
+// L ← set 5, L
+func _set5L() { cpu.L = aluSet(5, cpu.L) }
+
+// A ← set 5, A
+func _set5A() { cpu.A = aluSet(5, cpu.A) }
+
+// mem ← set 5, Z
+func _set5Z() { *alu = aluSet(5, cpu.Z) }
+
+// B ← set 6, B
+func _set6B() { cpu.B = aluSet(6, cpu.B) }
+
+// C ← set 6, C
+func _set6C() { cpu.C = aluSet(6, cpu.C) }
+
+// D ← set 6, D
+func _set6D() { cpu.D = aluSet(6, cpu.D) }
+
+// E ← set 6, E
+func _set6E() { cpu.E = aluSet(6, cpu.E) }
+
+// H ← set 6, H
+func _set6H() { cpu.H = aluSet(6, cpu.H) }
+
+// L ← set 6, L
+func _set6L() { cpu.L = aluSet(6, cpu.L) }
+
+// A ← set 6, A
+func _set6A() { cpu.A = aluSet(6, cpu.A) }
+
+// mem ← set 6, Z
+func _set6Z() { *alu = aluSet(6, cpu.Z) }
+
+// B ← set 7, B
+func _set7B() { cpu.B = aluSet(7, cpu.B) }
+
+// C ← set 7, C
+func _set7C() { cpu.C = aluSet(7, cpu.C) }
+
+// D ← set 7, D
+func _set7D() { cpu.D = aluSet(7, cpu.D) }
+
+// E ← set 7, E
+func _set7E() { cpu.E = aluSet(7, cpu.E) }
+
+// H ← set 7, H
+func _set7H() { cpu.H = aluSet(7, cpu.H) }
+
+// L ← set 7, L
+func _set7L() { cpu.L = aluSet(7, cpu.L) }
+
+// A ← set 7, A
+func _set7A() { cpu.A = aluSet(7, cpu.A) }
+
+// mem ← set 7, Z
+func _set7Z() { *alu = aluSet(7, cpu.Z) }
+
+// A ← A + adj
+func _asetaplusadj() {
+  cpu.A, cpu.F = aluDAA(cpu.A, cpu.F)
+}

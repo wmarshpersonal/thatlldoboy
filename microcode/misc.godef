@@ -1,0 +1,126 @@
+package microcode
+
+// HALT
+func _halt() {
+  cpu.Halted = true
+}
+
+// IME ← 0
+func _IMEset0() {
+	cpu.IME = false
+}
+
+// IME ← 1
+func _IMEset1() {
+	cpu.IME = true
+}
+
+// BC ← WZ
+func _BCsetWZ() {
+	cpu.B = cpu.W
+	cpu.C = cpu.Z
+}
+
+// DE ← WZ
+func _DEsetWZ() {
+	cpu.D = cpu.W
+	cpu.E = cpu.Z
+}
+
+// HL ← WZ
+func _HLsetWZ() {
+	cpu.H = cpu.W
+	cpu.L = cpu.Z
+}
+
+// PC ← WZ
+func _PCsetWZ() {
+	cpu.PC = Mk16(cpu.W, cpu.Z)
+}
+
+// SP ← WZ
+func _SPsetWZ() {
+	cpu.SP = Mk16(cpu.W, cpu.Z)
+}
+
+// AF ← WZ
+func _AFsetWZ() {
+	cpu.A = cpu.W
+	cpu.F = cpu.Z & 0xF0
+}
+
+// PC ← WZ, IME ← 1
+func _PCsetWZcommaIMEset1() {
+  cpu.PC = Mk16(cpu.W, cpu.Z)
+  cpu.IME = true
+}
+
+// PC ← 0x0000
+func _pcset0x0000() {
+  cpu.PC = 0x0000
+}
+
+// PC ← 0x0008
+func _pcset0x0008() {
+  cpu.PC = 0x0008
+}
+
+// PC ← 0x0010
+func _pcset0x0010() {
+  cpu.PC = 0x0010
+}
+
+// PC ← 0x0018
+func _pcset0x0018() {
+  cpu.PC = 0x0018
+}
+
+// PC ← 0x0020
+func _pcset0x0020() {
+  cpu.PC = 0x0020
+}
+
+// PC ← 0x0028
+func _pcset0x0028() {
+  cpu.PC = 0x0028
+}
+
+// PC ← 0x0030
+func _pcset0x0030() {
+  cpu.PC = 0x0030
+}
+
+// PC ← 0x0038
+func _pcset0x0038() {
+  cpu.PC = 0x0038
+}
+
+// nz check
+func _nz_check() {
+	cpu.failedCheck = !(Flag(cpu.F)&FZ == 0)
+}
+
+// nc check
+func _nc_check() {
+	cpu.failedCheck = !(Flag(cpu.F)&FC == 0)
+}
+
+// z check
+func _z_check() {
+	cpu.failedCheck = !(Flag(cpu.F)&FZ != 0)
+}
+
+// c check
+func _c_check() {
+	cpu.failedCheck = !(Flag(cpu.F)&FC != 0)
+}
+
+// CB
+func _CB() {
+	cpu.CB = true
+}
+
+// CRASH
+func _CRASH() {
+  return false, errors.New("CRASH")
+}

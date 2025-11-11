@@ -1,0 +1,151 @@
+package microcode
+
+// IR ← mem
+func _IRsetmem() {
+	*data = rd(*addr)
+	cpu.IR = *data
+  didDecode = true
+}
+
+// Z ← mem
+func _Zsetmem() {
+	*data = rd(*addr)
+	cpu.Z = *data
+}
+
+// W ← mem
+func _Wsetmem() {
+	*data = rd(*addr)
+	cpu.W = *data
+}
+
+// mem ← B
+func _memsetB() {
+	*data = cpu.B
+	wr(*addr, *data)
+}
+
+// mem ← C
+func _memsetC() {
+	*data = cpu.C
+	wr(*addr, *data)
+}
+
+// mem ← D
+func _memsetD() {
+	*data = cpu.D
+	wr(*addr, *data)
+}
+
+// mem ← E
+func _memsetE() {
+	*data = cpu.E
+	wr(*addr, *data)
+}
+
+// mem ← H
+func _memsetH() {
+	*data = cpu.H
+	wr(*addr, *data)
+}
+
+// mem ← L
+func _memsetL() {
+	*data = cpu.L
+	wr(*addr, *data)
+}
+
+// mem ← A
+func _memsetA() {
+	*data = cpu.A
+	wr(*addr, *data)
+}
+
+// mem ← Z
+func _memsetZ() {
+	*data = cpu.Z
+	wr(*addr, *data)
+}
+
+// mem ← msb BC
+func _memsetmsb_BC() {
+	*data = cpu.B
+	wr(*addr, *data)
+}
+
+// mem ← lsb BC
+func _memsetlsb_BC() {
+	*data = cpu.C
+	wr(*addr, *data)
+}
+
+// mem ← msb DE
+func _memsetmsb_DE() {
+	*data = cpu.D
+	wr(*addr, *data)
+}
+
+// mem ← lsb DE
+func _memsetlsb_DE() {
+	*data = cpu.E
+	wr(*addr, *data)
+}
+
+// mem ← msb HL
+func _memsetmsb_HL() {
+	*data = cpu.H
+	wr(*addr, *data)
+}
+
+// mem ← lsb HL
+func _memsetlsb_HL() {
+	*data = cpu.L
+	wr(*addr, *data)
+}
+
+// mem ← msb AF
+func _memsetmsb_AF() {
+	*data = cpu.A
+	wr(*addr, *data)
+}
+
+// mem ← lsb AF
+func _memsetlsb_AF() {
+	*data = cpu.F
+	wr(*addr, *data)
+}
+
+// mem ← PCH
+func _memsetPCH() {
+	*data = uint8(cpu.PC >> 8)
+	wr(*addr, *data)
+}
+
+// mem ← PCL
+func _memsetPCL() {
+	*data = uint8(cpu.PC & 0xFF)
+	wr(*addr, *data)
+}
+
+// mem ← SPH
+func _memsetSPH() {
+	*data = uint8(cpu.SP >> 8)
+	wr(*addr, *data)
+}
+
+// mem ← SPL
+func _memsetSPL() {
+	*data = uint8(cpu.SP & 0xFF)
+	wr(*addr, *data)
+}
+
+// ALU
+func _ALU() {
+	*data = *alu
+}
+
+// mem ← ALU
+func _memsetALU() {
+	*data = *alu
+  wr(*addr, *data)
+}

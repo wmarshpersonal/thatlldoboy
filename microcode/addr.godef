@@ -1,0 +1,31 @@
+package microcode
+
+// 0x0000
+func _0x0000() { *addr = 0x0000 }
+
+// 0xFF00+C
+func _0xFF00plusC() { *addr = 0xFF00 | uint16(cpu.C) }
+
+// 0xFF00+Z
+func _0xFF00plusZ() { *addr = 0xFF00 | uint16(cpu.Z) }
+
+// BC
+func _BC() { *addr = Mk16(cpu.B, cpu.C) }
+
+// DE
+func _DE() { *addr = Mk16(cpu.D, cpu.E) }
+
+// HL
+func _HL() { *addr = Mk16(cpu.H, cpu.L) }
+
+// PC
+func _PC() { *addr = cpu.PC }
+
+// PCH
+func _PCH() { *addr = (cpu.PC&0xFF00)>>8 }
+
+// SP
+func _SP() { *addr = cpu.SP }
+
+// WZ
+func _WZ() { *addr = Mk16(cpu.W, cpu.Z) }

@@ -1,0 +1,1906 @@
+# CPU unit-level operations for each cycle of each prefixed (i.e. CB) Game Boy opcode.
+# Based on the instruction set chapter from "Game Boy: Complete Technical Reference" (https://github.com/Gekkio/gb-ctr)
+- name: RLC B
+  code: 0
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← rlc B
+- name: RLC C
+  code: 1
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← rlc C
+- name: RLC D
+  code: 2
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← rlc D
+- name: RLC E
+  code: 3
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← rlc E
+- name: RLC H
+  code: 4
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← rlc H
+- name: RLC L
+  code: 5
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← rlc L
+- name: RLC [HL]
+  code: 6
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← rlc Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: RLC A
+  code: 7
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← rlc A
+- name: RRC B
+  code: 8
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← rrc B
+- name: RRC C
+  code: 9
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← rrc C
+- name: RRC D
+  code: 10
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← rrc D
+- name: RRC E
+  code: 11
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← rrc E
+- name: RRC H
+  code: 12
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← rrc H
+- name: RRC L
+  code: 13
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← rrc L
+- name: RRC [HL]
+  code: 14
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← rrc Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: RRC A
+  code: 15
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← rrc A
+- name: RL B
+  code: 16
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← rl B
+- name: RL C
+  code: 17
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← rl C
+- name: RL D
+  code: 18
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← rl D
+- name: RL E
+  code: 19
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← rl E
+- name: RL H
+  code: 20
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← rl H
+- name: RL L
+  code: 21
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← rl L
+- name: RL [HL]
+  code: 22
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← rl Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: RL A
+  code: 23
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← rl A
+- name: RR B
+  code: 24
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← rr B
+- name: RR C
+  code: 25
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← rr C
+- name: RR D
+  code: 26
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← rr D
+- name: RR E
+  code: 27
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← rr E
+- name: RR H
+  code: 28
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← rr H
+- name: RR L
+  code: 29
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← rr L
+- name: RR [HL]
+  code: 30
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← rr Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: RR A
+  code: 31
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← rr A
+- name: SLA B
+  code: 32
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← sla B
+- name: SLA C
+  code: 33
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← sla C
+- name: SLA D
+  code: 34
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← sla D
+- name: SLA E
+  code: 35
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← sla E
+- name: SLA H
+  code: 36
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← sla H
+- name: SLA L
+  code: 37
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← sla L
+- name: SLA [HL]
+  code: 38
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← sla Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: SLA A
+  code: 39
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← sla A
+- name: SRA B
+  code: 40
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← sra B
+- name: SRA C
+  code: 41
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← sra C
+- name: SRA D
+  code: 42
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← sra D
+- name: SRA E
+  code: 43
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← sra E
+- name: SRA H
+  code: 44
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← sra H
+- name: SRA L
+  code: 45
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← sra L
+- name: SRA [HL]
+  code: 46
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← sra Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: SRA A
+  code: 47
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← sra A
+- name: SWAP B
+  code: 48
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← swap B
+- name: SWAP C
+  code: 49
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← swap C
+- name: SWAP D
+  code: 50
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← swap D
+- name: SWAP E
+  code: 51
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← swap E
+- name: SWAP H
+  code: 52
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← swap H
+- name: SWAP L
+  code: 53
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← swap L
+- name: SWAP [HL]
+  code: 54
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← swap Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: SWAP A
+  code: 55
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← swap A
+- name: SRL B
+  code: 56
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← srl B
+- name: SRL C
+  code: 57
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← srl C
+- name: SRL D
+  code: 58
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← srl D
+- name: SRL E
+  code: 59
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← srl E
+- name: SRL H
+  code: 60
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← srl H
+- name: SRL L
+  code: 61
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← srl L
+- name: SRL [HL]
+  code: 62
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← srl Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: SRL A
+  code: 63
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← srl A
+- name: BIT 0, B
+  code: 64
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 0, B
+- name: BIT 0, C
+  code: 65
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 0, C
+- name: BIT 0, D
+  code: 66
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 0, D
+- name: BIT 0, E
+  code: 67
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 0, E
+- name: BIT 0, H
+  code: 68
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 0, H
+- name: BIT 0, L
+  code: 69
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 0, L
+- name: BIT 0, [HL]
+  code: 70
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 0, Z
+- name: BIT 0, A
+  code: 71
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 0, A
+- name: BIT 1, B
+  code: 72
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 1, B
+- name: BIT 1, C
+  code: 73
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 1, C
+- name: BIT 1, D
+  code: 74
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 1, D
+- name: BIT 1, E
+  code: 75
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 1, E
+- name: BIT 1, H
+  code: 76
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 1, H
+- name: BIT 1, L
+  code: 77
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 1, L
+- name: BIT 1, [HL]
+  code: 78
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 1, Z
+- name: BIT 1, A
+  code: 79
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 1, A
+- name: BIT 2, B
+  code: 80
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 2, B
+- name: BIT 2, C
+  code: 81
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 2, C
+- name: BIT 2, D
+  code: 82
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 2, D
+- name: BIT 2, E
+  code: 83
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 2, E
+- name: BIT 2, H
+  code: 84
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 2, H
+- name: BIT 2, L
+  code: 85
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 2, L
+- name: BIT 2, [HL]
+  code: 86
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 2, Z
+- name: BIT 2, A
+  code: 87
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 2, A
+- name: BIT 3, B
+  code: 88
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 3, B
+- name: BIT 3, C
+  code: 89
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 3, C
+- name: BIT 3, D
+  code: 90
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 3, D
+- name: BIT 3, E
+  code: 91
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 3, E
+- name: BIT 3, H
+  code: 92
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 3, H
+- name: BIT 3, L
+  code: 93
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 3, L
+- name: BIT 3, [HL]
+  code: 94
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 3, Z
+- name: BIT 3, A
+  code: 95
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 3, A
+- name: BIT 4, B
+  code: 96
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 4, B
+- name: BIT 4, C
+  code: 97
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 4, C
+- name: BIT 4, D
+  code: 98
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 4, D
+- name: BIT 4, E
+  code: 99
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 4, E
+- name: BIT 4, H
+  code: 100
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 4, H
+- name: BIT 4, L
+  code: 101
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 4, L
+- name: BIT 4, [HL]
+  code: 102
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 4, Z
+- name: BIT 4, A
+  code: 103
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 4, A
+- name: BIT 5, B
+  code: 104
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 5, B
+- name: BIT 5, C
+  code: 105
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 5, C
+- name: BIT 5, D
+  code: 106
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 5, D
+- name: BIT 5, E
+  code: 107
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 5, E
+- name: BIT 5, H
+  code: 108
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 5, H
+- name: BIT 5, L
+  code: 109
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 5, L
+- name: BIT 5, [HL]
+  code: 110
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 5, Z
+- name: BIT 5, A
+  code: 111
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 5, A
+- name: BIT 6, B
+  code: 112
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 6, B
+- name: BIT 6, C
+  code: 113
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 6, C
+- name: BIT 6, D
+  code: 114
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 6, D
+- name: BIT 6, E
+  code: 115
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 6, E
+- name: BIT 6, H
+  code: 116
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 6, H
+- name: BIT 6, L
+  code: 117
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 6, L
+- name: BIT 6, [HL]
+  code: 118
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 6, Z
+- name: BIT 6, A
+  code: 119
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 6, A
+- name: BIT 7, B
+  code: 120
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 7, B
+- name: BIT 7, C
+  code: 121
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 7, C
+- name: BIT 7, D
+  code: 122
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 7, D
+- name: BIT 7, E
+  code: 123
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 7, E
+- name: BIT 7, H
+  code: 124
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 7, H
+- name: BIT 7, L
+  code: 125
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 7, L
+- name: BIT 7, [HL]
+  code: 126
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 7, Z
+- name: BIT 7, A
+  code: 127
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: bit 7, A
+- name: RES 0, B
+  code: 128
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← res 0, B
+- name: RES 0, C
+  code: 129
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← res 0, C
+- name: RES 0, D
+  code: 130
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← res 0, D
+- name: RES 0, E
+  code: 131
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← res 0, E
+- name: RES 0, H
+  code: 132
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← res 0, H
+- name: RES 0, L
+  code: 133
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← res 0, L
+- name: RES 0, [HL]
+  code: 134
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← res 0, Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: RES 0, A
+  code: 135
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← res 0, A
+- name: RES 1, B
+  code: 136
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← res 1, B
+- name: RES 1, C
+  code: 137
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← res 1, C
+- name: RES 1, D
+  code: 138
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← res 1, D
+- name: RES 1, E
+  code: 139
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← res 1, E
+- name: RES 1, H
+  code: 140
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← res 1, H
+- name: RES 1, L
+  code: 141
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← res 1, L
+- name: RES 1, [HL]
+  code: 142
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← res 1, Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: RES 1, A
+  code: 143
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← res 1, A
+- name: RES 2, B
+  code: 144
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← res 2, B
+- name: RES 2, C
+  code: 145
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← res 2, C
+- name: RES 2, D
+  code: 146
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← res 2, D
+- name: RES 2, E
+  code: 147
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← res 2, E
+- name: RES 2, H
+  code: 148
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← res 2, H
+- name: RES 2, L
+  code: 149
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← res 2, L
+- name: RES 2, [HL]
+  code: 150
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← res 2, Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: RES 2, A
+  code: 151
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← res 2, A
+- name: RES 3, B
+  code: 152
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← res 3, B
+- name: RES 3, C
+  code: 153
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← res 3, C
+- name: RES 3, D
+  code: 154
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← res 3, D
+- name: RES 3, E
+  code: 155
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← res 3, E
+- name: RES 3, H
+  code: 156
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← res 3, H
+- name: RES 3, L
+  code: 157
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← res 3, L
+- name: RES 3, [HL]
+  code: 158
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← res 3, Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: RES 3, A
+  code: 159
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← res 3, A
+- name: RES 4, B
+  code: 160
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← res 4, B
+- name: RES 4, C
+  code: 161
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← res 4, C
+- name: RES 4, D
+  code: 162
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← res 4, D
+- name: RES 4, E
+  code: 163
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← res 4, E
+- name: RES 4, H
+  code: 164
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← res 4, H
+- name: RES 4, L
+  code: 165
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← res 4, L
+- name: RES 4, [HL]
+  code: 166
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← res 4, Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: RES 4, A
+  code: 167
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← res 4, A
+- name: RES 5, B
+  code: 168
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← res 5, B
+- name: RES 5, C
+  code: 169
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← res 5, C
+- name: RES 5, D
+  code: 170
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← res 5, D
+- name: RES 5, E
+  code: 171
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← res 5, E
+- name: RES 5, H
+  code: 172
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← res 5, H
+- name: RES 5, L
+  code: 173
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← res 5, L
+- name: RES 5, [HL]
+  code: 174
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← res 5, Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: RES 5, A
+  code: 175
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← res 5, A
+- name: RES 6, B
+  code: 176
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← res 6, B
+- name: RES 6, C
+  code: 177
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← res 6, C
+- name: RES 6, D
+  code: 178
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← res 6, D
+- name: RES 6, E
+  code: 179
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← res 6, E
+- name: RES 6, H
+  code: 180
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← res 6, H
+- name: RES 6, L
+  code: 181
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← res 6, L
+- name: RES 6, [HL]
+  code: 182
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← res 6, Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: RES 6, A
+  code: 183
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← res 6, A
+- name: RES 7, B
+  code: 184
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← res 7, B
+- name: RES 7, C
+  code: 185
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← res 7, C
+- name: RES 7, D
+  code: 186
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← res 7, D
+- name: RES 7, E
+  code: 187
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← res 7, E
+- name: RES 7, H
+  code: 188
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← res 7, H
+- name: RES 7, L
+  code: 189
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← res 7, L
+- name: RES 7, [HL]
+  code: 190
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← res 7, Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: RES 7, A
+  code: 191
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← res 7, A
+- name: SET 0, B
+  code: 192
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← set 0, B
+- name: SET 0, C
+  code: 193
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← set 0, C
+- name: SET 0, D
+  code: 194
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← set 0, D
+- name: SET 0, E
+  code: 195
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← set 0, E
+- name: SET 0, H
+  code: 196
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← set 0, H
+- name: SET 0, L
+  code: 197
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← set 0, L
+- name: SET 0, [HL]
+  code: 198
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← set 0, Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: SET 0, A
+  code: 199
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← set 0, A
+- name: SET 1, B
+  code: 200
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← set 1, B
+- name: SET 1, C
+  code: 201
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← set 1, C
+- name: SET 1, D
+  code: 202
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← set 1, D
+- name: SET 1, E
+  code: 203
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← set 1, E
+- name: SET 1, H
+  code: 204
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← set 1, H
+- name: SET 1, L
+  code: 205
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← set 1, L
+- name: SET 1, [HL]
+  code: 206
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← set 1, Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: SET 1, A
+  code: 207
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← set 1, A
+- name: SET 2, B
+  code: 208
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← set 2, B
+- name: SET 2, C
+  code: 209
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← set 2, C
+- name: SET 2, D
+  code: 210
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← set 2, D
+- name: SET 2, E
+  code: 211
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← set 2, E
+- name: SET 2, H
+  code: 212
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← set 2, H
+- name: SET 2, L
+  code: 213
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← set 2, L
+- name: SET 2, [HL]
+  code: 214
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← set 2, Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: SET 2, A
+  code: 215
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← set 2, A
+- name: SET 3, B
+  code: 216
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← set 3, B
+- name: SET 3, C
+  code: 217
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← set 3, C
+- name: SET 3, D
+  code: 218
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← set 3, D
+- name: SET 3, E
+  code: 219
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← set 3, E
+- name: SET 3, H
+  code: 220
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← set 3, H
+- name: SET 3, L
+  code: 221
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← set 3, L
+- name: SET 3, [HL]
+  code: 222
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← set 3, Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: SET 3, A
+  code: 223
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← set 3, A
+- name: SET 4, B
+  code: 224
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← set 4, B
+- name: SET 4, C
+  code: 225
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← set 4, C
+- name: SET 4, D
+  code: 226
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← set 4, D
+- name: SET 4, E
+  code: 227
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← set 4, E
+- name: SET 4, H
+  code: 228
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← set 4, H
+- name: SET 4, L
+  code: 229
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← set 4, L
+- name: SET 4, [HL]
+  code: 230
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← set 4, Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: SET 4, A
+  code: 231
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← set 4, A
+- name: SET 5, B
+  code: 232
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← set 5, B
+- name: SET 5, C
+  code: 233
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← set 5, C
+- name: SET 5, D
+  code: 234
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← set 5, D
+- name: SET 5, E
+  code: 235
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← set 5, E
+- name: SET 5, H
+  code: 236
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← set 5, H
+- name: SET 5, L
+  code: 237
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← set 5, L
+- name: SET 5, [HL]
+  code: 238
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← set 5, Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: SET 5, A
+  code: 239
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← set 5, A
+- name: SET 6, B
+  code: 240
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← set 6, B
+- name: SET 6, C
+  code: 241
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← set 6, C
+- name: SET 6, D
+  code: 242
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← set 6, D
+- name: SET 6, E
+  code: 243
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← set 6, E
+- name: SET 6, H
+  code: 244
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← set 6, H
+- name: SET 6, L
+  code: 245
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← set 6, L
+- name: SET 6, [HL]
+  code: 246
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← set 6, Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: SET 6, A
+  code: 247
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← set 6, A
+- name: SET 7, B
+  code: 248
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: B ← set 7, B
+- name: SET 7, C
+  code: 249
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: C ← set 7, C
+- name: SET 7, D
+  code: 250
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: D ← set 7, D
+- name: SET 7, E
+  code: 251
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: E ← set 7, E
+- name: SET 7, H
+  code: 252
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: H ← set 7, H
+- name: SET 7, L
+  code: 253
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: L ← set 7, L
+- name: SET 7, [HL]
+  code: 254
+  steps:
+  - addr: HL
+    data: Z ← mem
+  - addr: HL
+    data: mem ← ALU
+    alu: mem ← set 7, Z
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+- name: SET 7, A
+  code: 255
+  steps:
+  - addr: PC
+    idu: PC ← PC + 1
+    data: IR ← mem
+    alu: A ← set 7, A
